@@ -4,6 +4,35 @@ Welcome to the Agentists Quick Start repository - your opinionated guide to gett
 
 ## ⚡ Quick Start
 
+### Batteries-Included Launcher (Mother Tmux Architecture)
+
+The fastest way to get started is with our automated launcher:
+
+```bash
+./start.sh
+```
+
+This script will:
+1. Check and install all prerequisites (Node.js, npm, Go, tmux, Claude Code, claude-flow)
+2. Initialize claude-flow configuration
+3. Install [ccdash](https://github.com/jedarden/ccdash) for monitoring Claude Code sessions
+4. Create a **Mother tmux session** (`alpha`) running ccdash for monitoring
+5. Launch Claude Code in a separate tmux session (`bravo`, `charlie`, etc.)
+
+**Session Architecture:**
+- `alpha` (Mother) - Runs ccdash to monitor all Claude Code sessions
+- `bravo`, `charlie`, etc. - Individual Claude Code instances
+
+**Useful Commands:**
+```bash
+tmux attach -t bravo     # Attach to Claude Code session
+tmux attach -t alpha     # View ccdash monitor
+tmux ls                  # List all sessions
+./start.sh               # Launch another Claude Code instance
+```
+
+### DevPod Setup
+
 Launch a ready-to-use workspace in seconds using [DevPod](https://devpod.sh/):
 
 **Motivation**
@@ -37,6 +66,18 @@ devpod up https://github.com/jedarden/agentists-quickstart@workspace/security
 Agentic engineering is the practice of building, deploying, and managing AI agents that can autonomously perform tasks, make decisions, and interact with various systems. This repository provides best practices and ready-to-use configurations to accelerate your journey into this emerging field.
 
 ## 📋 Prerequisites
+
+**For start.sh (Batteries-Included):**
+The script will automatically install missing dependencies, but you need:
+- Node.js and npm
+- Internet connection for downloading tools
+
+The script will install if missing:
+- [Go](https://go.dev/) >= 1.21 (for ccdash)
+- [tmux](https://github.com/tmux/tmux) (terminal multiplexer)
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (AI coding assistant)
+- [claude-flow](https://github.com/ruvnet/claude-flow) (orchestration)
+- [ccdash](https://github.com/jedarden/ccdash) (session monitor)
 
 **For DevPod.sh (Recommended):**
 - [DevPod CLI](https://devpod.sh/docs/getting-started/install)
