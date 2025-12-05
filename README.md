@@ -21,11 +21,11 @@ After the DevPod starts, simply run:
 ```
 
 This will:
-- ✅ Check and install all prerequisites
+- ✅ Check and install all prerequisites (Node.js, Go, tmux, etc.)
+- 📊 Install and launch `ccdash` (Claude Code Dashboard) in a "Mother" tmux session (`alpha`)
 - 🌊 Initialize claude-flow (with optional --force flag)
-- 🖥️ Create a tmux session with phonetic naming (alpha, bravo, charlie...)
-- 🚀 Launch Claude Code with proper MCP configuration
-- 📊 Provide session management commands
+- � Launch Claude Code in a dedicated child session (`bravo`, `charlie`, etc.)
+- � Connect everything with proper MCP configuration
 
 ## 📦 What's Included
 
@@ -39,7 +39,7 @@ This will:
   - GitHub CLI (gh): Command-line interface for GitHub
   - UV: Fast Python package manager written in Rust
   - claude-monitor: Monitor and track Claude API usage
-  - **📈 ccusage**: Claude Code usage tracking and analytics
+  - **� ccdash**: Real-time Claude Code Dashboard for monitoring active sessions and usage
 - **🧬 VS Code Extensions**:
   - Roo Cline: AI-powered coding assistant
   - GistFS: Access GitHub Gists directly in VS Code
@@ -67,12 +67,12 @@ This will:
 The `start.sh` script provides an interactive, batteries-included launch experience:
 
 ### Features:
-- **Prerequisite Checking**: Automatically verifies all required tools are installed
-- **Interactive Initialization**: Choose between force initialization, normal initialization, or skip
-- **Smart Session Management**: Uses phonetic alphabet naming (alpha, bravo, charlie...) to avoid conflicts
-- **MCP Configuration Detection**: Automatically detects and uses `.mcp.json` if present
-- **Graceful Error Handling**: Provides helpful troubleshooting tips if something goes wrong
-- **Tmux Integration**: Launches Claude Code in a detached tmux session for persistence
+- **Mother Tmux Architecture**:
+  - **Mother Session (`alpha`)**: Runs `ccdash` for global monitoring.
+  - **Child Sessions**: Claude Code runs in dedicated sessions (`bravo`, `charlie`...)
+- **Automated Tooling**: Checks/Installs Node.js, Go, tmux, `ccdash`, `claude`, and `claude-flow`.
+- **Interactive Initialization**: Flexible setup options for `claude-flow`.
+- **MCP Auto-Detection**: seamless integration with `.mcp.json`.
 
 ### Usage:
 ```bash
@@ -88,11 +88,10 @@ The `start.sh` script provides an interactive, batteries-included launch experie
 ```
 
 ### Tmux Commands:
-Once launched, use these commands to manage your session:
-- **Attach to session**: `tmux attach -t [session-name]`
-- **Detach from session**: `Ctrl+b`, then `d`
-- **List all sessions**: `tmux ls`
-- **Kill a session**: `tmux kill-session -t [session-name]`
+- **Monitor Dashboard**: `tmux attach -t alpha` (View ccdash)
+- **Claude Code**: `tmux attach -t bravo` (Or your specific session name)
+- **Detach**: `Ctrl+b`, then `d`
+- **List sessions**: `tmux ls`
 
 ## 🛠️ Tool Installation
 
